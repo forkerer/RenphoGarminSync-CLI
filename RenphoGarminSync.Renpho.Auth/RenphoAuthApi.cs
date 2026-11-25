@@ -49,6 +49,8 @@ namespace RenphoGarminSync.Renpho.Auth
             var loginRequest = BaseEncryptedRequest.GetForObject(loginModel, _config.EncryptionSecret);
             var restRequest = new RestRequest(RenphoApiEndpoints.Login, Method.Post);
             restRequest.AddJsonBody(loginRequest);
+            restRequest.AddHeader("appVersion", _config.AppVersion);
+            restRequest.AddHeader("platform", _config.Platform);
 
             var result = await _authClient.ExecuteAsync<BaseEncryptedResponse<LoginResponse>>(restRequest);
             if (result == null)
